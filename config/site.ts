@@ -13,7 +13,7 @@ type SiteConfig = {
 export const siteConfig: SiteConfig = {
   url: "https://mzain.me",
   phishSlayerUrl: "https://phishslayer.tech",
-  email: "zain@cygnusventures.dev",
+  email: "m.zain04@hotmail.com",
   // resumeUrl: "/resume.pdf", // TODO: Add public/resume.pdf when available
   socials: [
     {
