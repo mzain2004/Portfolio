@@ -1,26 +1,9 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { cleanup, render } from "@testing-library/react";
-import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import Page from "@/app/page";
 import { content } from "@/config/content";
 import { siteConfig } from "@/config/site";
-
-beforeAll(() => {
-  // Browser features jsdom lacks
-  class Observer {
-    observe() {}
-    unobserve() {}
-    disconnect() {}
-  }
-  vi.stubGlobal("IntersectionObserver", Observer);
-  vi.stubGlobal("ResizeObserver", Observer);
-  vi.stubGlobal("matchMedia", () => ({
-    matches: true,
-    addEventListener() {},
-    removeEventListener() {},
-  }));
-  HTMLCanvasElement.prototype.getContext = () => null;
-});
 
 afterEach(cleanup);
 
@@ -47,7 +30,7 @@ describe("home page", () => {
 describe("content", () => {
   it("uses https for every project and social link", () => {
     const projects = [content.projects.flagship, ...content.projects.security, ...content.projects.early];
-    const links = [...projects.map((p) => p.href), ...siteConfig.socials.map((s) => s.href), siteConfig.url];
+    const links = [...projects.flatMap((p) => ("href" in p ? [p.href] : [])), ...siteConfig.socials.map((s) => s.href), siteConfig.url];
     expect(links.filter((link) => !link.startsWith("https://"))).toEqual([]);
   });
 

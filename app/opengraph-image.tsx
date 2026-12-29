@@ -1,57 +1,31 @@
 import { ImageResponse } from "next/og";
+import { star } from "@/components/tile";
 
 export const dynamic = "force-static";
-export const alt = "Muhammad Zain | CEO & Director, Cygnus Ventures";
+export const alt = "Muhammad Zain, founder of PhishSlayer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
+const TILE = 126;
+
 export default function OgImage() {
+  const centres = [0, 1, 2].flatMap((x) => [0, 1, 2, 3, 4].map((y) => [(x + 0.5) * TILE, (y + 0.5) * TILE]));
   return new ImageResponse(
     (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
-          padding: "72px",
-          background: "linear-gradient(135deg, #020617 0%, #0f172a 50%, #090d16 100%)",
-          color: "#f4f4f5",
-        }}
-      >
-        <div
-          style={{
-            fontSize: 22,
-            letterSpacing: "0.2em",
-            textTransform: "uppercase",
-            color: "#38bdf8",
-            marginBottom: 24,
-          }}
-        >
-          CEO & Director · Security Founder
+      <div style={{ width: "100%", height: "100%", display: "flex", background: "#f4f8fa", color: "#17409a" }}>
+        <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: 64 }}>
+          <div style={{ display: "flex", flexDirection: "column", fontSize: 124, lineHeight: 0.95, letterSpacing: -5 }}>
+            <span>Muhammad</span>
+            <span>Zain</span>
+          </div>
+          <div style={{ marginTop: 34, fontSize: 36, color: "#0e2457" }}>Founder of PhishSlayer</div>
         </div>
-        <div style={{ fontSize: 72, fontWeight: 700, lineHeight: 1, marginBottom: 20 }}>
-          Muhammad Zain
-        </div>
-        <div style={{ fontSize: 28, color: "#a1a1aa", maxWidth: 800, lineHeight: 1.4 }}>
-          Founder of PhishSlayer · Autonomous SOC Intelligence for MSSPs
-        </div>
-        <div
-          style={{
-            marginTop: 48,
-            display: "flex",
-            gap: 16,
-            fontSize: 20,
-            color: "#71717a",
-          }}
-        >
-          <span>mzain.me</span>
-          <span>·</span>
-          <span>phishslayer.tech</span>
-        </div>
+        <svg width={3 * TILE} height="630" style={{ background: "#17409a" }}>
+          {centres.map(([x, y]) => <path key={`${x} ${y}`} d={star(x, y, TILE / 2)} fill="#22a6b8" stroke="#f4f8fa" strokeWidth="5" />)}
+          {centres.map(([x, y]) => <path key={`${x} ${y}`} d={star(x, y, TILE / 4)} fill="#f4f8fa" />)}
+        </svg>
       </div>
     ),
-    { ...size }
+    size,
   );
 }
